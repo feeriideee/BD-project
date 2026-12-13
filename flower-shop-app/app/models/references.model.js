@@ -13,4 +13,8 @@ module.exports = (db) => {
   db.goods.hasMany(db.priceListItem, { foreignKey: 'goodsId' });
   db.priceListItem.belongsTo(db.goods, { foreignKey: 'goodsId' });
 
+    // Sale references
+  db.priceList.hasMany(db.sale, { foreignKey: { name: 'priceListId', allowNull: false } });
+  db.sale.belongsTo(db.priceList, { foreignKey: { name: 'priceListId', allowNull: false } });
+
 };
