@@ -1,3 +1,4 @@
+// Этап 2.2: Модель списка цен добавлена
 module.exports = (db) => {
     // GoodsGroup references
   db.goodsGroup.belongsTo(db.goodsGroup, { foreignKey: 'baseGoodsGroup' });
