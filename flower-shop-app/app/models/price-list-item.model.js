@@ -1,14 +1,19 @@
 module.exports = (sequelize, Sequelize) => {
-  const PriceList = sequelize.define('pricelist', {
-    category: {
-      type: Sequelize.STRING(50),
-      allowNull: false
+  const PriceListItem = sequelize.define('pricelistitem', {
+    priceListId: {
+      type: Sequelize.INTEGER,
+      primaryKey: true
     },
-    date: {
-      type: Sequelize.DATEONLY,
-      allowNull: false
+    goodsId: {
+      type: Sequelize.INTEGER,
+      primaryKey: true
+    },
+    price: {
+      type: Sequelize.DECIMAL(8, 2),
+      allowNull: false,
+      validate: { min: 0.01 }
     }
   });
 
-  return PriceList;
+  return PriceListItem;
 };
