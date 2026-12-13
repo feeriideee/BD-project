@@ -25,28 +25,6 @@ db.priceListItem = require('./price-list-item.model.js')(sequelize, Sequelize);
 db.sale = require('./sale.model.js')(sequelize, Sequelize);
 db.saleItem = require('./sale-item.model.js')(sequelize, Sequelize);
 
-// группа товаров -> товары
-db.goodsGroup.hasMany(db.goods, { foreignKey: { name: 'goodsGroupId', allowNull: false } });
-db.goods.belongsTo(db.goodsGroup, { foreignKey: { name: 'goodsGroupId', allowNull: false } });
-
-// список цен -> продажи
-db.priceList.hasMany(db.sale, { foreignKey: { name: 'priceListId', allowNull: false } });
-db.sale.belongsTo(db.priceList, { foreignKey: { name: 'priceListId', allowNull: false } });
-
-// список цен -> товары в списке цен
-db.priceList.hasMany(db.priceListItem, { foreignKey: 'priceListId' });
-db.priceListItem.belongsTo(db.priceList, { foreignKey: 'priceListId' });
-
-// товар -> товары в списке цен
-db.goods.hasMany(db.priceListItem, { foreignKey: 'goodsId' });
-db.priceListItem.belongsTo(db.goods, { foreignKey: 'goodsId' });
-
-// продажа -> товары в продаже
-db.sale.hasMany(db.saleItem, { foreignKey: 'saleId' });
-db.saleItem.belongsTo(db.sale, { foreignKey: 'saleId' });
-
-// товар -> товары в продаже
-db.goods.hasMany(db.saleItem, { foreignKey: 'goodsId' });
-db.saleItem.belongsTo(db.goods, { foreignKey: 'goodsId' });
+require('./references.model.js')(db);
 
 module.exports = db;
