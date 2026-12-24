@@ -100,8 +100,6 @@ git push origin feature/new-feature
 - Swagger UI: `http://localhost:6868/api-docs`
 - Схема базы данных (из лабораторной работы №9):
 
-![Схема базы данных](db-schema.png)
-
 ## Лицензия
 
 Проект распространяется под лицензией **ISC** (учебный проект).
