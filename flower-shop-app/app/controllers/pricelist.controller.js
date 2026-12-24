@@ -1,5 +1,6 @@
 const db = require('../models');
 const PriceList = db.priceList;
+const { QueryTypes } = require('sequelize');
 
 // Единая обработка ошибок: 400 для ошибок данных, 500 для остальных
 const fail = (res, err, fallback) => {
@@ -87,4 +88,28 @@ exports.deleteAll = (req, res) => {
       res.send({ message: `${nums} PriceList were deleted successfully!` });
     })
     .catch(err => fail(res, err, 'Some error occurred while removing all PriceList.'));
+};
+
+// Получение прайс-листа по категории
+exports.getPriceListByCategory = async (req, res) => {
+  try {
+    const category = req.params.category;
+
+    const result = await db.sequelize.query(
+      'SELECT * FROM pricelists WHERE category = :category',
+      {
+        model: PriceList,
+        mapToModel: true,
+        replacements: { category: category },
+        type: QueryTypes.SELECT
+      }
+    );
+
+    res.send(result);
+
+  } catch (err) {
+    res.status(500).send({
+      message: err.message || 'Error retrieving price list.'
+    });
+  }
 };

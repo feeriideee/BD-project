@@ -1,5 +1,6 @@
 const db = require('../models');
 const Sale = db.sale;
+const { QueryTypes } = require('sequelize');
 
 // Единая обработка ошибок: 400 для ошибок данных, 500 для остальных
 const fail = (res, err, fallback) => {
@@ -87,4 +88,35 @@ exports.deleteAll = (req, res) => {
       res.send({ message: `${nums} Sale were deleted successfully!` });
     })
     .catch(err => fail(res, err, 'Some error occurred while removing all Sale.'));
+};
+
+// Получение продаж за период
+exports.getSalesByPeriod = async (req, res) => {
+  try {
+    const startDate = req.params.startDate;
+    const endDate = req.params.endDate;
+
+    const result = await db.sequelize.query(
+      `SELECT *
+       FROM sales
+       WHERE sale_date BETWEEN :startDate AND :endDate
+       ORDER BY sale_date`,
+      {
+        model: Sale,
+        mapToModel: true,
+        replacements: {
+          startDate: startDate,
+          endDate: endDate
+        },
+        type: QueryTypes.SELECT
+      }
+    );
+
+    res.send(result);
+
+  } catch (err) {
+    res.status(500).send({
+      message: err.message || 'Error retrieving sales by period.'
+    });
+  }
 };

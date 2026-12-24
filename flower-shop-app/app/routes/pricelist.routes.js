@@ -19,7 +19,8 @@ module.exports = app => {
 
   // Delete all PriceList
   router.delete('/', ctrl.deleteAll);
-
+  router.get('/category/:category', ctrl.getPriceListByCategory);
+  
   app.use('/api/pricelists', router);
   console.log('router for /api/pricelists initialized');
 };

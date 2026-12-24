@@ -20,6 +20,8 @@ module.exports = app => {
   // Delete all Sale
   router.delete('/', ctrl.deleteAll);
 
+  router.get('/period/:startDate/:endDate', ctrl.getSalesByPeriod);
+  
   app.use('/api/sales', router);
   console.log('router for /api/sales initialized');
 };

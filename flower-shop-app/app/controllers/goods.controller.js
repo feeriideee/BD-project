@@ -1,5 +1,6 @@
 const db = require('../models');
 const Goods = db.goods;
+const { QueryTypes } = require('sequelize');
 
 // Единая обработка ошибок: 400 для ошибок данных, 500 для остальных
 const fail = (res, err, fallback) => {
@@ -87,4 +88,123 @@ exports.deleteAll = (req, res) => {
       res.send({ message: `${nums} Goods were deleted successfully!` });
     })
     .catch(err => fail(res, err, 'Some error occurred while removing all Goods.'));
+};
+
+// Получение товаров по стране происхождения
+exports.getGoodsByCountry = async (req, res) => {
+  try {
+    const country = req.params.country;
+
+    const result = await db.sequelize.query(
+      'SELECT * FROM goods WHERE country = :country',
+      {
+        model: Goods,
+        mapToModel: true,
+        replacements: { country: country },
+        type: QueryTypes.SELECT
+      }
+    );
+
+    res.send(result);
+
+  } catch (err) {
+    res.status(500).send({
+      message: err.message || 'Error retrieving goods by country.'
+    });
+  }
+};
+
+// Получение товаров по категории
+exports.getGoodsByGroup = async (req, res) => {
+  try {
+    const groupId = req.params.groupId;
+
+    const result = await db.sequelize.query(
+      'SELECT * FROM goods WHERE goods_group_id = :groupId',
+      {
+        model: Goods,
+        mapToModel: true,
+        replacements: { groupId: groupId },
+        type: QueryTypes.SELECT
+      }
+    );
+
+    res.send(result);
+
+  } catch (err) {
+    res.status(500).send({
+      message: err.message || 'Error retrieving goods by group.'
+    });
+  }
+};
+
+// Получить только название группы товаров по ID товара (п. 2 методички)
+exports.getGoodsGroupName = (req, res) => {
+  const id = req.params.id;
+
+  db.sequelize.query(
+    `SELECT gg.name FROM goodsgroups gg LEFT JOIN goods g ON gg.id = g.goods_group_id WHERE g.id = ${id}`,
+    { type: QueryTypes.SELECT }
+  )
+    .then(result => {
+      res.send({
+        name: `${result[0] && result[0].name ? result[0].name : 'NO_NAME_ERROR'}`
+      });
+    })
+    .catch(err => {
+      res.status(500).send({
+        message: err.message || "Some error occurred while getting goodsgroup name."
+      });
+    });
+};
+
+// Получить всю запись группы товаров по ID товара (п. 5 и 6.2 методички)
+exports.getGoodsGroup = (req, res) => {
+  const id = req.params.id;
+
+  db.sequelize.query(
+    'SELECT gg.* FROM goodsgroups gg LEFT JOIN goods g ON gg.id = g.goods_group_id WHERE g.id = :id',
+    {
+      model: db.goodsGroup,
+      mapToModel: true,
+      replacements: { id },
+      type: QueryTypes.SELECT,
+    }
+  )
+    .then(result => {
+      res.send(result[0]);
+    })
+    .catch(err => {
+      res.status(500).send({
+        message: err.message || "Some error occurred while getting goodsgroup."
+      });
+    });
+};
+
+// Получение товара с названием его категории
+exports.getGoodsWithGroup = async (req, res) => {
+  try {
+    const id = req.params.id;
+
+    const result = await db.sequelize.query(
+      `SELECT
+          g.*,
+          gg.name AS "groupName"
+       FROM goods g
+       LEFT JOIN goodsgroups gg
+          ON gg.id = g.goods_group_id
+       WHERE g.id = :id`,
+      {
+        replacements: { id: id },
+        type: QueryTypes.SELECT
+      }
+    );
+
+    res.send(result[0] || { message: 'Goods not found.' });
+
+  } catch (err) {
+    res.status(500).send({
+      message: err.message || 'Error retrieving goods with group.'
+    });
+  }
 };

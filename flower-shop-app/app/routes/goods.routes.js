@@ -8,6 +8,12 @@ module.exports = app => {
   // Retrieve all Goods
   router.get('/', ctrl.findAll);
 
+  // Custom raw query routes
+  router.get('/country/:country', ctrl.getGoodsByCountry);
+  router.get('/group/:groupId', ctrl.getGoodsByGroup);
+  router.get('/:id/goodsgroupname', ctrl.getGoodsGroupName);
+  router.get('/:id/goodsgroup', ctrl.getGoodsGroup);
+  router.get('/:id/withgroup', ctrl.getGoodsWithGroup);
   // Retrieve a single Goods
   router.get('/:id', ctrl.findOne);
 
