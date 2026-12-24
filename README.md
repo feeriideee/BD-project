@@ -17,11 +17,111 @@
 Для запуска проекта необходимы **Docker** и **Docker Compose**.
 
 1. Клонируйте репозиторий:
-   ```bash
-   git clone https://github.com/feeriidee/BD-project.git
-   cd BD-project
+
+```bash
+git clone https://github.com/feeriidee/BD-project.git
+cd BD-project
+```
+
+2. Запустите контейнеры (PostgreSQL + Node.js-приложение):
+
+```bash
+docker compose up --build -d
+```
+
+3. Проверьте, что контейнеры запущены:
+
+```bash
+docker ps
+```
+
+Приложение будет доступно по адресу `http://localhost:6868`.
+
+## Использование
+
+Проверка работы сервера:
+
+```bash
+curl http://localhost:6868/
+```
+
+Ответ:
+
+```json
+{"message":"Welcome to flower-shop application."}
+```
+
+Основные эндпоинты API:
+
+| Метод | URL | Описание |
+|-------|-----|----------|
+| GET | `/api/goods` | Получить список всех товаров |
+| GET | `/api/goods/paged?page=1&size=10` | Постраничный список товаров |
+| POST | `/api/goods` | Создать новый товар |
+| GET | `/api/goods/:id/withgroup` | Товар вместе с названием категории |
+| GET | `/api/goodsgroups` | Список групп товаров |
+| GET | `/api/sales/period/:startDate/:endDate` | Продажи за период |
+| GET | `/api/pricelists` | Список прайс-листов |
+
+Пример запроса через `curl`:
+
+```bash
+curl -X GET "http://localhost:6868/api/goods"
+```
+
+Интерактивная документация Swagger UI доступна по адресу: `http://localhost:6868/api-docs`
+
+## Вклад
+
+Проект является учебным. Если вы хотите предложить улучшения:
+1. Сделайте форк репозитория.
+2. Создайте ветку для новой функции:
+
+```bash
+git checkout -b feature/new-feature
+```
+
+3. Внесите изменения и сделайте коммит:
+
+```bash
+git commit -am "Добавлена новая функция"
+```
+
+4. Отправьте изменения в ветку:
+
+```bash
+git push origin feature/new-feature
+```
+
+5. Создайте Pull Request.
 
 ## Документация
 
 - Swagger UI: `http://localhost:6868/api-docs`
+- Схема базы данных (из лабораторной работы №9):
 
+![Схема базы данных](db-schema.png)
+
+## Лицензия
+
+Проект распространяется под лицензией **ISC** (учебный проект).
+
+## Контактная информация
+
+- Автор: **Эюпова Фериде**
+- Группа: **И-1-25(б)**
+- GitHub: [feeriidee](https://github.com/feeriidee)
+
+## Благодарности
+
+Проект использует следующие open-source технологии:
+- [Node.js](https://nodejs.org/)
+- [Express](https://expressjs.com/)
+- [Sequelize ORM](https://sequelize.org/)
+- [PostgreSQL](https://www.postgresql.org/)
+- [Swagger UI Express](https://www.npmjs.com/package/swagger-ui-express)
+- [Docker](https://www.docker.com/)
+
+---
+
+*Примеры форматирования Markdown:* **жирный текст**, _курсив_, ~~зачёркнутый текст~~, `inline-код`.
